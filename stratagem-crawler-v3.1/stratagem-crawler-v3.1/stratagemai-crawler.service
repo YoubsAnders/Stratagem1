@@ -1,0 +1,45 @@
+[Unit]
+Description=StratagemAI Crawler Service
+Documentation=https://github.com/yourusername/stratagem-crawler-v3.1
+After=network.target network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=stratagemai
+Group=stratagemai
+WorkingDirectory=/opt/stratagemai-crawler
+Environment=PATH=/opt/stratagemai-crawler/venv/bin:/usr/local/bin:/usr/bin:/bin
+Environment=PYTHONPATH=/opt/stratagemai-crawler
+Environment=LARAVEL_API_URL=https://stratagemtool.xyz/api/v1
+Environment=LARAVEL_API_TOKEN=your_laravel_api_token_here
+Environment=LOG_LEVEL=INFO
+Environment=CONFIG_FILE=/opt/stratagemai-crawler/config.production.yaml
+
+# Main process
+ExecStart=/opt/stratagemai-crawler/venv/bin/python production_main.py --config-file config.production.yaml
+
+# Restart policy
+Restart=always
+RestartSec=10
+StartLimitInterval=60
+StartLimitBurst=3
+
+# Resource limits
+LimitNOFILE=65536
+LimitNPROC=4096
+
+# Security settings
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/stratagemai-crawler /var/log/stratagemai
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=stratagemai-crawler
+
+[Install]
+WantedBy=multi-user.target

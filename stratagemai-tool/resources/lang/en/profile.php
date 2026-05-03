@@ -1,0 +1,55 @@
+<?php
+
+return [
+    'settings' => 'Profile Settings',
+    'description' => 'Manage your account information and preferences',
+    'account_status' => 'Account Status',
+    'active' => 'Active',
+    'inactive' => 'Inactive',
+    'personal_information' => 'Personal Information',
+    'account_settings' => 'Account Settings',
+    'security' => 'Security',
+    'preferences' => 'Preferences',
+    'name' => 'Name',
+    'email' => 'Email',
+    'password' => 'Password',
+    'current_password' => 'Current Password',
+    'new_password' => 'New Password',
+    'confirm_password' => 'Confirm Password',
+    'change_password' => 'Change Password',
+    'save_changes' => 'Save Changes',
+    'cancel' => 'Cancel',
+    'two_factor_authentication' => 'Two-Factor Authentication',
+    'enable_2fa' => 'Enable 2FA',
+    'disable_2fa' => 'Disable 2FA',
+    'language' => 'Language',
+    'timezone' => 'Timezone',
+    'notifications' => 'Notifications',
+    'email_notifications' => 'Email Notifications',
+    'push_notifications' => 'Push Notifications',
+    'last_login' => 'Last Login',
+    'member_since' => 'Member Since',
+    'delete_account' => 'Delete Account',
+    'delete_account_warning' => 'This action cannot be undone.',
+
+    // Form placeholders
+    'name_placeholder' => 'Enter your full name',
+    'email_placeholder' => 'Enter your email address',
+    'phone_placeholder' => 'Enter your phone number',
+    'job_title_placeholder' => 'Enter your job title',
+    'current_password_placeholder' => 'Enter current password',
+    'new_password_placeholder' => 'Enter new password',
+    'confirm_password_placeholder' => 'Confirm new password',
+    'token_name_placeholder' => 'e.g., Mobile App, API Integration',
+    'delete_password_placeholder' => 'Enter your password',
+    
+    // New profile fields
+    'phone' => 'Phone',
+    'job_title' => 'Job Title',
+    
+    // Table headers
+    'token_name' => 'Name',
+    'last_used' => 'Last Used',
+    'created' => 'Created',
+    'actions' => 'Actions',
+];

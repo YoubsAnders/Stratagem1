@@ -1,0 +1,13 @@
+/* resources/css/app.css */
+
+/* Import Bootstrap CSS */
+@import 'bootstrap/dist/css/bootstrap.min.css';
+
+/* Import Font Awesome CSS */
+@import '@fortawesome/fontawesome-free/css/all.min.css';
+
+/* Import Choices.js CSS */
+@import 'choices.js/public/assets/styles/choices.min.css';
+
+/* Import your custom styles */
+@import './styles.css';

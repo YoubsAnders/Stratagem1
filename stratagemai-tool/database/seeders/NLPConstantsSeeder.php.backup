@@ -1,0 +1,780 @@
+<?php
+
+namespace Database\Seeders;
+
+use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use Illuminate\Database\Seeder;
+use App\Models\NLPConstant;
+use Illuminate\Support\Facades\File;
+
+class NLPConstantsSeeder extends Seeder
+{
+    /**
+     * Run the database seeds.
+     */
+    public function run(): void
+    {
+        // Clear existing NLP constants
+        NLPConstant::truncate();
+        
+        // Load JSON file from crawler directory
+        $jsonPath = base_path('../stratagem-crawler-v3.1/data/nlp_constants.json');
+        
+        if (!File::exists($jsonPath)) {
+            $this->command->error("NLP constants JSON file not found at: {$jsonPath}");
+            return;
+        }
+        
+        $nlpData = json_decode(File::get($jsonPath), true);
+        
+        // Seed maritime terms
+        $this->seedMaritimeTerms($nlpData['maritime_terms'] ?? []);
+        
+        // Seed French translations
+        $this->seedFrenchTranslations($nlpData['semantic_matching']['french_translations'] ?? []);
+        
+        // Seed maritime boost terms
+        $this->seedMaritimeBoostTerms($nlpData['semantic_matching']['maritime_boost_terms'] ?? []);
+        
+        // Seed additional maritime context
+        $this->seedAdditionalMaritimeContext($nlpData['semantic_matching']['additional_maritime_context'] ?? []);
+        
+        // Seed semantic thresholds
+        $this->seedSemanticThresholds($nlpData['semantic_matching']['thresholds'] ?? []);
+        
+        $this->command->info('NLP constants seeded successfully!');
+    }
+    
+    private function seedMaritimeTerms(array $maritimeTerms): void
+    {
+        foreach ($maritimeTerms as $language => $terms) {
+            NLPConstant::create([
+                'category' => 'maritime_terms',
+                'language' => $language,
+                'key' => null,
+                'value' => $terms,
+                'description' => "Maritime terms for {$language} language",
+                'is_active' => true
+            ]);
+        }
+    }
+    
+    private function seedFrenchTranslations(array $translations): void
+    {
+        foreach ($translations as $key => $values) {
+            NLPConstant::create([
+                'category' => 'french_translations',
+                'language' => 'en',
+                'key' => $key,
+                'value' => $values,
+                'description' => "French translations for '{$key}'",
+                'is_active' => true
+            ]);
+        }
+    }
+    
+    private function seedMaritimeBoostTerms(array $terms): void
+    {
+        NLPConstant::create([
+            'category' => 'maritime_boost_terms',
+            'language' => 'en',
+            'key' => null,
+            'value' => $terms,
+            'description' => 'Maritime terms for boosting relevance scores',
+            'is_active' => true
+        ]);
+    }
+    
+    private function seedAdditionalMaritimeContext(array $context): void
+    {
+        NLPConstant::create([
+            'category' => 'additional_maritime_context',
+            'language' => 'en',
+            'key' => null,
+            'value' => $context,
+            'description' => 'Additional maritime context for TF-IDF training',
+            'is_active' => true
+        ]);
+    }
+    
+    private function seedSemanticThresholds(array $thresholds): void
+    {
+        foreach ($thresholds as $key => $value) {
+            NLPConstant::create([
+                'category' => 'semantic_thresholds',
+                'language' => 'en',
+                'key' => $key,
+                'value' => $value,
+                'description' => "Semantic matching threshold for '{$key}'",
+                'is_active' => true
+            ]);
+        }
+    }
+}
+
+        
+        // Load JSON file from crawler directory
+        $jsonPath = base_path('../stratagem-crawler-v3.1/data/nlp_constants.json');
+        
+        if (!File::exists($jsonPath)) {
+            $this->command->error("NLP constants JSON file not found at: {$jsonPath}");
+            return;
+        }
+        
+        $nlpData = json_decode(File::get($jsonPath), true);
+        
+        // Seed maritime terms
+        $this->seedMaritimeTerms($nlpData['maritime_terms'] ?? []);
+        
+        // Seed French translations
+        $this->seedFrenchTranslations($nlpData['semantic_matching']['french_translations'] ?? []);
+        
+        // Seed maritime boost terms
+        $this->seedMaritimeBoostTerms($nlpData['semantic_matching']['maritime_boost_terms'] ?? []);
+        
+        // Seed additional maritime context
+        $this->seedAdditionalMaritimeContext($nlpData['semantic_matching']['additional_maritime_context'] ?? []);
+        
+        // Seed semantic thresholds
+        $this->seedSemanticThresholds($nlpData['semantic_matching']['thresholds'] ?? []);
+        
+        $this->command->info('NLP constants seeded successfully!');
+    }
+    
+    private function seedMaritimeTerms(array $maritimeTerms): void
+    {
+        foreach ($maritimeTerms as $language => $terms) {
+            NLPConstant::create([
+                'category' => 'maritime_terms',
+                'language' => $language,
+                'key' => null,
+                'value' => $terms,
+                'description' => "Maritime terms for {$language} language",
+                'is_active' => true
+            ]);
+        }
+    }
+    
+    private function seedFrenchTranslations(array $translations): void
+    {
+        foreach ($translations as $key => $values) {
+            NLPConstant::create([
+                'category' => 'french_translations',
+                'language' => 'en',
+                'key' => $key,
+                'value' => $values,
+                'description' => "French translations for '{$key}'",
+                'is_active' => true
+            ]);
+        }
+    }
+    
+    private function seedMaritimeBoostTerms(array $terms): void
+    {
+        NLPConstant::create([
+            'category' => 'maritime_boost_terms',
+            'language' => 'en',
+            'key' => null,
+            'value' => $terms,
+            'description' => 'Maritime terms for boosting relevance scores',
+            'is_active' => true
+        ]);
+    }
+    
+    private function seedAdditionalMaritimeContext(array $context): void
+    {
+        NLPConstant::create([
+            'category' => 'additional_maritime_context',
+            'language' => 'en',
+            'key' => null,
+            'value' => $context,
+            'description' => 'Additional maritime context for TF-IDF training',
+            'is_active' => true
+        ]);
+    }
+    
+    private function seedSemanticThresholds(array $thresholds): void
+    {
+        foreach ($thresholds as $key => $value) {
+            NLPConstant::create([
+                'category' => 'semantic_thresholds',
+                'language' => 'en',
+                'key' => $key,
+                'value' => $value,
+                'description' => "Semantic matching threshold for '{$key}'",
+                'is_active' => true
+            ]);
+        }
+    }
+}
+        
+        // Load JSON file from crawler directory
+        $jsonPath = base_path('../stratagem-crawler-v3.1/data/nlp_constants.json');
+        
+        if (!File::exists($jsonPath)) {
+            $this->command->error("NLP constants JSON file not found at: {$jsonPath}");
+            return;
+        }
+        
+        $nlpData = json_decode(File::get($jsonPath), true);
+        
+        // Seed maritime terms
+        $this->seedMaritimeTerms($nlpData['maritime_terms'] ?? []);
+        
+        // Seed French translations
+        $this->seedFrenchTranslations($nlpData['semantic_matching']['french_translations'] ?? []);
+        
+        // Seed maritime boost terms
+        $this->seedMaritimeBoostTerms($nlpData['semantic_matching']['maritime_boost_terms'] ?? []);
+        
+        // Seed additional maritime context
+        $this->seedAdditionalMaritimeContext($nlpData['semantic_matching']['additional_maritime_context'] ?? []);
+        
+        // Seed semantic thresholds
+        $this->seedSemanticThresholds($nlpData['semantic_matching']['thresholds'] ?? []);
+        
+        $this->command->info('NLP constants seeded successfully!');
+    }
+    
+    private function seedMaritimeTerms(array $maritimeTerms): void
+    {
+        foreach ($maritimeTerms as $language => $terms) {
+            NLPConstant::create([
+                'category' => 'maritime_terms',
+                'language' => $language,
+                'key' => null,
+                'value' => $terms,
+                'description' => "Maritime terms for {$language} language",
+                'is_active' => true
+            ]);
+        }
+    }
+    
+    private function seedFrenchTranslations(array $translations): void
+    {
+        foreach ($translations as $key => $values) {
+            NLPConstant::create([
+                'category' => 'french_translations',
+                'language' => 'en',
+                'key' => $key,
+                'value' => $values,
+                'description' => "French translations for '{$key}'",
+                'is_active' => true
+            ]);
+        }
+    }
+    
+    private function seedMaritimeBoostTerms(array $terms): void
+    {
+        NLPConstant::create([
+            'category' => 'maritime_boost_terms',
+            'language' => 'en',
+            'key' => null,
+            'value' => $terms,
+            'description' => 'Maritime terms for boosting relevance scores',
+            'is_active' => true
+        ]);
+    }
+    
+    private function seedAdditionalMaritimeContext(array $context): void
+    {
+        NLPConstant::create([
+            'category' => 'additional_maritime_context',
+            'language' => 'en',
+            'key' => null,
+            'value' => $context,
+            'description' => 'Additional maritime context for TF-IDF training',
+            'is_active' => true
+        ]);
+    }
+    
+    private function seedSemanticThresholds(array $thresholds): void
+    {
+        foreach ($thresholds as $key => $value) {
+            NLPConstant::create([
+                'category' => 'semantic_thresholds',
+                'language' => 'en',
+                'key' => $key,
+                'value' => $value,
+                'description' => "Semantic matching threshold for '{$key}'",
+                'is_active' => true
+            ]);
+        }
+    }
+}
+
+        
+        // Load JSON file from crawler directory
+        $jsonPath = base_path('../stratagem-crawler-v3.1/data/nlp_constants.json');
+        
+        if (!File::exists($jsonPath)) {
+            $this->command->error("NLP constants JSON file not found at: {$jsonPath}");
+            return;
+        }
+        
+        $nlpData = json_decode(File::get($jsonPath), true);
+        
+        // Seed maritime terms
+        $this->seedMaritimeTerms($nlpData['maritime_terms'] ?? []);
+        
+        // Seed French translations
+        $this->seedFrenchTranslations($nlpData['semantic_matching']['french_translations'] ?? []);
+        
+        // Seed maritime boost terms
+        $this->seedMaritimeBoostTerms($nlpData['semantic_matching']['maritime_boost_terms'] ?? []);
+        
+        // Seed additional maritime context
+        $this->seedAdditionalMaritimeContext($nlpData['semantic_matching']['additional_maritime_context'] ?? []);
+        
+        // Seed semantic thresholds
+        $this->seedSemanticThresholds($nlpData['semantic_matching']['thresholds'] ?? []);
+        
+        $this->command->info('NLP constants seeded successfully!');
+    }
+    
+    private function seedMaritimeTerms(array $maritimeTerms): void
+    {
+        foreach ($maritimeTerms as $language => $terms) {
+            NLPConstant::create([
+                'category' => 'maritime_terms',
+                'language' => $language,
+                'key' => null,
+                'value' => $terms,
+                'description' => "Maritime terms for {$language} language",
+                'is_active' => true
+            ]);
+        }
+    }
+    
+    private function seedFrenchTranslations(array $translations): void
+    {
+        foreach ($translations as $key => $values) {
+            NLPConstant::create([
+                'category' => 'french_translations',
+                'language' => 'en',
+                'key' => $key,
+                'value' => $values,
+                'description' => "French translations for '{$key}'",
+                'is_active' => true
+            ]);
+        }
+    }
+    
+    private function seedMaritimeBoostTerms(array $terms): void
+    {
+        NLPConstant::create([
+            'category' => 'maritime_boost_terms',
+            'language' => 'en',
+            'key' => null,
+            'value' => $terms,
+            'description' => 'Maritime terms for boosting relevance scores',
+            'is_active' => true
+        ]);
+    }
+    
+    private function seedAdditionalMaritimeContext(array $context): void
+    {
+        NLPConstant::create([
+            'category' => 'additional_maritime_context',
+            'language' => 'en',
+            'key' => null,
+            'value' => $context,
+            'description' => 'Additional maritime context for TF-IDF training',
+            'is_active' => true
+        ]);
+    }
+    
+    private function seedSemanticThresholds(array $thresholds): void
+    {
+        foreach ($thresholds as $key => $value) {
+            NLPConstant::create([
+                'category' => 'semantic_thresholds',
+                'language' => 'en',
+                'key' => $key,
+                'value' => $value,
+                'description' => "Semantic matching threshold for '{$key}'",
+                'is_active' => true
+            ]);
+        }
+    }
+        
+        // Load JSON file from crawler directory
+        $jsonPath = base_path('../stratagem-crawler-v3.1/data/nlp_constants.json');
+        
+        if (!File::exists($jsonPath)) {
+            $this->command->error("NLP constants JSON file not found at: {$jsonPath}");
+            return;
+        }
+        
+        $nlpData = json_decode(File::get($jsonPath), true);
+        
+        // Seed maritime terms
+        $this->seedMaritimeTerms($nlpData['maritime_terms'] ?? []);
+        
+        // Seed French translations
+        $this->seedFrenchTranslations($nlpData['semantic_matching']['french_translations'] ?? []);
+        
+        // Seed maritime boost terms
+        $this->seedMaritimeBoostTerms($nlpData['semantic_matching']['maritime_boost_terms'] ?? []);
+        
+        // Seed additional maritime context
+        $this->seedAdditionalMaritimeContext($nlpData['semantic_matching']['additional_maritime_context'] ?? []);
+        
+        // Seed semantic thresholds
+        $this->seedSemanticThresholds($nlpData['semantic_matching']['thresholds'] ?? []);
+        
+        $this->command->info('NLP constants seeded successfully!');
+    }
+    
+    private function seedMaritimeTerms(array $maritimeTerms): void
+    {
+        foreach ($maritimeTerms as $language => $terms) {
+            NLPConstant::create([
+                'category' => 'maritime_terms',
+                'language' => $language,
+                'key' => null,
+                'value' => $terms,
+                'description' => "Maritime terms for {$language} language",
+                'is_active' => true
+            ]);
+        }
+    }
+    
+    private function seedFrenchTranslations(array $translations): void
+    {
+        foreach ($translations as $key => $values) {
+            NLPConstant::create([
+                'category' => 'french_translations',
+                'language' => 'en',
+                'key' => $key,
+                'value' => $values,
+                'description' => "French translations for '{$key}'",
+                'is_active' => true
+            ]);
+        }
+    }
+    
+    private function seedMaritimeBoostTerms(array $terms): void
+    {
+        NLPConstant::create([
+            'category' => 'maritime_boost_terms',
+            'language' => 'en',
+            'key' => null,
+            'value' => $terms,
+            'description' => 'Maritime terms for boosting relevance scores',
+            'is_active' => true
+        ]);
+    }
+    
+    private function seedAdditionalMaritimeContext(array $context): void
+    {
+        NLPConstant::create([
+            'category' => 'additional_maritime_context',
+            'language' => 'en',
+            'key' => null,
+            'value' => $context,
+            'description' => 'Additional maritime context for TF-IDF training',
+            'is_active' => true
+        ]);
+    }
+    
+    private function seedSemanticThresholds(array $thresholds): void
+    {
+        foreach ($thresholds as $key => $value) {
+            NLPConstant::create([
+                'category' => 'semantic_thresholds',
+                'language' => 'en',
+                'key' => $key,
+                'value' => $value,
+                'description' => "Semantic matching threshold for '{$key}'",
+                'is_active' => true
+            ]);
+        }
+    }
+}
+
+        
+        // Load JSON file from crawler directory
+        $jsonPath = base_path('../stratagem-crawler-v3.1/data/nlp_constants.json');
+        
+        if (!File::exists($jsonPath)) {
+            $this->command->error("NLP constants JSON file not found at: {$jsonPath}");
+            return;
+        }
+        
+        $nlpData = json_decode(File::get($jsonPath), true);
+        
+        // Seed maritime terms
+        $this->seedMaritimeTerms($nlpData['maritime_terms'] ?? []);
+        
+        // Seed French translations
+        $this->seedFrenchTranslations($nlpData['semantic_matching']['french_translations'] ?? []);
+        
+        // Seed maritime boost terms
+        $this->seedMaritimeBoostTerms($nlpData['semantic_matching']['maritime_boost_terms'] ?? []);
+        
+        // Seed additional maritime context
+        $this->seedAdditionalMaritimeContext($nlpData['semantic_matching']['additional_maritime_context'] ?? []);
+        
+        // Seed semantic thresholds
+        $this->seedSemanticThresholds($nlpData['semantic_matching']['thresholds'] ?? []);
+        
+        $this->command->info('NLP constants seeded successfully!');
+    }
+    
+    private function seedMaritimeTerms(array $maritimeTerms): void
+    {
+        foreach ($maritimeTerms as $language => $terms) {
+            NLPConstant::create([
+                'category' => 'maritime_terms',
+                'language' => $language,
+                'key' => null,
+                'value' => $terms,
+                'description' => "Maritime terms for {$language} language",
+                'is_active' => true
+            ]);
+        }
+    }
+    
+    private function seedFrenchTranslations(array $translations): void
+    {
+        foreach ($translations as $key => $values) {
+            NLPConstant::create([
+                'category' => 'french_translations',
+                'language' => 'en',
+                'key' => $key,
+                'value' => $values,
+                'description' => "French translations for '{$key}'",
+                'is_active' => true
+            ]);
+        }
+    }
+    
+    private function seedMaritimeBoostTerms(array $terms): void
+    {
+        NLPConstant::create([
+            'category' => 'maritime_boost_terms',
+            'language' => 'en',
+            'key' => null,
+            'value' => $terms,
+            'description' => 'Maritime terms for boosting relevance scores',
+            'is_active' => true
+        ]);
+    }
+    
+    private function seedAdditionalMaritimeContext(array $context): void
+    {
+        NLPConstant::create([
+            'category' => 'additional_maritime_context',
+            'language' => 'en',
+            'key' => null,
+            'value' => $context,
+            'description' => 'Additional maritime context for TF-IDF training',
+            'is_active' => true
+        ]);
+    }
+    
+    private function seedSemanticThresholds(array $thresholds): void
+    {
+        foreach ($thresholds as $key => $value) {
+            NLPConstant::create([
+                'category' => 'semantic_thresholds',
+                'language' => 'en',
+                'key' => $key,
+                'value' => $value,
+                'description' => "Semantic matching threshold for '{$key}'",
+                'is_active' => true
+            ]);
+        }
+    }
+}
+        
+        // Load JSON file from crawler directory
+        $jsonPath = base_path('../stratagem-crawler-v3.1/data/nlp_constants.json');
+        
+        if (!File::exists($jsonPath)) {
+            $this->command->error("NLP constants JSON file not found at: {$jsonPath}");
+            return;
+        }
+        
+        $nlpData = json_decode(File::get($jsonPath), true);
+        
+        // Seed maritime terms
+        $this->seedMaritimeTerms($nlpData['maritime_terms'] ?? []);
+        
+        // Seed French translations
+        $this->seedFrenchTranslations($nlpData['semantic_matching']['french_translations'] ?? []);
+        
+        // Seed maritime boost terms
+        $this->seedMaritimeBoostTerms($nlpData['semantic_matching']['maritime_boost_terms'] ?? []);
+        
+        // Seed additional maritime context
+        $this->seedAdditionalMaritimeContext($nlpData['semantic_matching']['additional_maritime_context'] ?? []);
+        
+        // Seed semantic thresholds
+        $this->seedSemanticThresholds($nlpData['semantic_matching']['thresholds'] ?? []);
+        
+        $this->command->info('NLP constants seeded successfully!');
+    }
+    
+    private function seedMaritimeTerms(array $maritimeTerms): void
+    {
+        foreach ($maritimeTerms as $language => $terms) {
+            NLPConstant::create([
+                'category' => 'maritime_terms',
+                'language' => $language,
+                'key' => null,
+                'value' => $terms,
+                'description' => "Maritime terms for {$language} language",
+                'is_active' => true
+            ]);
+        }
+    }
+    
+    private function seedFrenchTranslations(array $translations): void
+    {
+        foreach ($translations as $key => $values) {
+            NLPConstant::create([
+                'category' => 'french_translations',
+                'language' => 'en',
+                'key' => $key,
+                'value' => $values,
+                'description' => "French translations for '{$key}'",
+                'is_active' => true
+            ]);
+        }
+    }
+    
+    private function seedMaritimeBoostTerms(array $terms): void
+    {
+        NLPConstant::create([
+            'category' => 'maritime_boost_terms',
+            'language' => 'en',
+            'key' => null,
+            'value' => $terms,
+            'description' => 'Maritime terms for boosting relevance scores',
+            'is_active' => true
+        ]);
+    }
+    
+    private function seedAdditionalMaritimeContext(array $context): void
+    {
+        NLPConstant::create([
+            'category' => 'additional_maritime_context',
+            'language' => 'en',
+            'key' => null,
+            'value' => $context,
+            'description' => 'Additional maritime context for TF-IDF training',
+            'is_active' => true
+        ]);
+    }
+    
+    private function seedSemanticThresholds(array $thresholds): void
+    {
+        foreach ($thresholds as $key => $value) {
+            NLPConstant::create([
+                'category' => 'semantic_thresholds',
+                'language' => 'en',
+                'key' => $key,
+                'value' => $value,
+                'description' => "Semantic matching threshold for '{$key}'",
+                'is_active' => true
+            ]);
+        }
+    }
+}
+
+        
+        // Load JSON file from crawler directory
+        $jsonPath = base_path('../stratagem-crawler-v3.1/data/nlp_constants.json');
+        
+        if (!File::exists($jsonPath)) {
+            $this->command->error("NLP constants JSON file not found at: {$jsonPath}");
+            return;
+        }
+        
+        $nlpData = json_decode(File::get($jsonPath), true);
+        
+        // Seed maritime terms
+        $this->seedMaritimeTerms($nlpData['maritime_terms'] ?? []);
+        
+        // Seed French translations
+        $this->seedFrenchTranslations($nlpData['semantic_matching']['french_translations'] ?? []);
+        
+        // Seed maritime boost terms
+        $this->seedMaritimeBoostTerms($nlpData['semantic_matching']['maritime_boost_terms'] ?? []);
+        
+        // Seed additional maritime context
+        $this->seedAdditionalMaritimeContext($nlpData['semantic_matching']['additional_maritime_context'] ?? []);
+        
+        // Seed semantic thresholds
+        $this->seedSemanticThresholds($nlpData['semantic_matching']['thresholds'] ?? []);
+        
+        $this->command->info('NLP constants seeded successfully!');
+    }
+    
+    private function seedMaritimeTerms(array $maritimeTerms): void
+    {
+        foreach ($maritimeTerms as $language => $terms) {
+            NLPConstant::create([
+                'category' => 'maritime_terms',
+                'language' => $language,
+                'key' => null,
+                'value' => $terms,
+                'description' => "Maritime terms for {$language} language",
+                'is_active' => true
+            ]);
+        }
+    }
+    
+    private function seedFrenchTranslations(array $translations): void
+    {
+        foreach ($translations as $key => $values) {
+            NLPConstant::create([
+                'category' => 'french_translations',
+                'language' => 'en',
+                'key' => $key,
+                'value' => $values,
+                'description' => "French translations for '{$key}'",
+                'is_active' => true
+            ]);
+        }
+    }
+    
+    private function seedMaritimeBoostTerms(array $terms): void
+    {
+        NLPConstant::create([
+            'category' => 'maritime_boost_terms',
+            'language' => 'en',
+            'key' => null,
+            'value' => $terms,
+            'description' => 'Maritime terms for boosting relevance scores',
+            'is_active' => true
+        ]);
+    }
+    
+    private function seedAdditionalMaritimeContext(array $context): void
+    {
+        NLPConstant::create([
+            'category' => 'additional_maritime_context',
+            'language' => 'en',
+            'key' => null,
+            'value' => $context,
+            'description' => 'Additional maritime context for TF-IDF training',
+            'is_active' => true
+        ]);
+    }
+    
+    private function seedSemanticThresholds(array $thresholds): void
+    {
+        foreach ($thresholds as $key => $value) {
+            NLPConstant::create([
+                'category' => 'semantic_thresholds',
+                'language' => 'en',
+                'key' => $key,
+                'value' => $value,
+                'description' => "Semantic matching threshold for '{$key}'",
+                'is_active' => true
+            ]);
+        }
+    }}

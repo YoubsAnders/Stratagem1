@@ -1,0 +1,152 @@
+# StratagemAI Crawler v3.1 Production Configuration
+# This configuration is optimized for production deployment
+
+# Laravel API Configuration
+laravel_api:
+  base_url: "https://stratagemtool.xyz/api/v1"
+  bearer_token: "16|4HdIwEdG6Zp6FtBqNicrAynpwNh2CIrNjCpASL442e60d655"
+  timeout: 30
+  max_retries: 3
+  retry_delay: 5
+
+# Redis Configuration for Memory Optimization
+redis:
+  host: "localhost"
+  port: 6379
+  db: 0
+  password: null
+  timeout: 5
+  max_connections: 10
+  enabled: true
+
+# Crawler Settings
+crawler:
+  max_concurrent_requests: 5
+  request_timeout: 30
+  max_retries_per_request: 3
+  delay_between_requests: 2
+
+# Dynamic Crawler Selection Configuration
+min_samples_for_decision: 2
+confidence_threshold: 0.6
+adaptation_rate: 0.2
+performance_window_hours: 24
+performance_data_file: "/var/log/stratagemai/crawler_performance.json"
+selector_data_file: "/var/log/stratagemai/selector_performance.json"
+
+# Anti-ban Configuration
+anti_ban:
+  enabled: true
+  rate_limit_per_domain: 50
+  global_rate_limit: 300
+  max_retries: 3
+  max_proxy_failures: 5
+  user_agents:
+    - "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+    - "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+    - "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+    - "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:109.0) Gecko/20100101 Firefox/119.0"
+    - "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:109.0) Gecko/20100101 Firefox/119.0"
+    - "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.1 Safari/605.1.15"
+    - "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 Edg/120.0.0.0"
+    - "Mozilla/5.0 (Linux; Android 10; SM-G981B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36"
+    - "Mozilla/5.0 (iPhone; CPU iPhone OS 17_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.1 Mobile/15E148 Safari/604.1"
+  vary_sec_ch_ua: true
+  rotate_accept_language: true
+  randomize_viewport: true
+  add_referrer: true
+  add_sec_fetch_headers: true
+  session_persistence: true
+  random_delays:
+    min: 0.2
+    max: 0.8
+  rotate_headers: true
+  simulate_mouse_movement: false
+  handle_javascript: false
+  fingerprint_randomization: true
+  rotate_fingerprints: true
+  fingerprint_consistency: true
+
+# Logging Configuration
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "/var/log/stratagemai/crawler.log"
+
+# NLP Configuration
+nlp:
+  language_detection: true
+  entity_extraction: true
+  sentiment_analysis: true
+  topic_tagging: true
+  content_summarization: false
+  geographic_focus: true
+  source_location: true
+
+# Content Extraction
+content_extraction:
+  use_trafilatura: true
+  fallback_to_beautifulsoup: true
+  extract_metadata: true
+  clean_html: true
+
+# Content Freshness Filter
+content_freshness:
+  enabled: true
+  max_age_months: 6
+  fallback_to_current_date: true
+  strict_mode: false
+
+# Google News RSS Configuration
+google_news_rss:
+  enabled: true
+  use_date_optimization: true
+  max_entries: 20
+  timeout: 15
+  max_resolve_urls: 30
+  freshness_config:
+    enabled: true
+    max_age_months: 6
+    fallback_to_current_date: true
+    strict_mode: false
+
+# Social Media API Credentials
+social_media_apis:
+  twitter_bearer_token: "{{TWITTER_BEARER_TOKEN}}"
+  linkedin_access_token: "{{LINKEDIN_ACCESS_TOKEN}}"
+  facebook_access_token: "{{FACEBOOK_ACCESS_TOKEN}}"
+  instagram_access_token: "{{INSTAGRAM_ACCESS_TOKEN}}"
+  reddit_client_id: "{{REDDIT_CLIENT_ID}}"
+  reddit_client_secret: "{{REDDIT_CLIENT_SECRET}}"
+  reddit_user_agent: "StratagemAI-Crawler/1.0"
+
+# System-Wide Cooldown Configuration
+system_cooldown:
+  enabled: true
+  system_failure_threshold: 50
+  consecutive_cycle_failures: 3
+  short_cooldown: 1800
+  medium_cooldown: 7200
+  long_cooldown: 21600
+  escalation_enabled: true
+  escalation_multiplier: 0.1
+  critical_services:
+    - google_news_rss
+    - newsapi
+  critical_service_cooldown_duration: 3600
+  pause_service_on_cooldown: true
+  auto_resume_enabled: true
+  max_cooldown_duration: 86400
+  persist_cooldown_state: true
+  cooldown_state_file: "/var/log/stratagemai/system_cooldown_state.json"
+
+# Enhanced Rate Limiting for Google News
+google_news_rate_limiting:
+  enabled: true
+  requests_per_minute: 10
+  delay_between_requests: 6.0
+  max_retries: 5
+  backoff_multiplier: 2.0
+  respect_retry_after: true
+  user_agent_rotation: true
+  proxy_rotation: false

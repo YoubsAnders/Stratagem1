@@ -1,0 +1,830 @@
+openapi: 3.0.3
+info:
+  title: StratagemAI API
+  description: |
+    Comprehensive API for StratagemAI's web crawling and monitoring platform.
+    
+    This API provides endpoints for:
+    - Health monitoring
+    - Keyword and competitor management
+    - Captured information storage and retrieval
+    - Crawler statistics and monitoring
+    - Dashboard analytics
+    
+    All endpoints require authentication via Bearer token except for the health check endpoint.
+  version: 1.0.0
+  contact:
+    name: StratagemAI Support
+    email: support@stratagemai.com
+  license:
+    name: Proprietary
+    url: https://stratagemai.com/license
+
+servers:
+  - url: http://localhost:8080/api/v1
+    description: Local Development Server
+  - url: https://api.stratagemai.com/api/v1
+    description: Production Server
+
+security:
+  - BearerAuth: []
+
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: |
+        Use your API token in the Authorization header.
+        Example: `Authorization: Bearer your-token-here`
+
+  schemas:
+    Error:
+      type: object
+      properties:
+        message:
+          type: string
+          description: Error message
+        error:
+          type: string
+          description: Detailed error information
+        trace:
+          type: string
+          description: Stack trace (only in development)
+
+    PaginationMeta:
+      type: object
+      properties:
+        current_page:
+          type: integer
+        last_page:
+          type: integer
+        per_page:
+          type: integer
+        total:
+          type: integer
+        from:
+          type: integer
+        to:
+          type: integer
+
+    Source:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        type:
+          type: string
+          enum: [web_scrape, news_api, rss_feed, social_media_api, api_integration, document_monitor]
+        base_url:
+          type: string
+        endpoint_path:
+          type: string
+        max_results_per_source:
+          type: integer
+        enable_javascript_rendering:
+          type: boolean
+        target_elements_css_selectors:
+          type: array
+          items:
+            type: string
+        crawl_depth_links:
+          type: integer
+        include_url_patterns:
+          type: array
+          items:
+            type: string
+        exclude_url_patterns:
+          type: array
+          items:
+            type: string
+        rate_limit_ms:
+          type: integer
+        timeout_seconds:
+          type: integer
+        is_active:
+          type: boolean
+
+    Category:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        sources:
+          type: array
+          items:
+            $ref: '#/components/schemas/Source'
+
+    Keyword:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        phrase:
+          type: string
+        category:
+          $ref: '#/components/schemas/Category'
+        service_id:
+          type: string
+          format: uuid
+        fetch_frequency:
+          type: string
+          enum: [hourly, daily, weekly, monthly, custom]
+        custom_frequency_hours:
+          type: integer
+        sources:
+          type: array
+          items:
+            $ref: '#/components/schemas/Source'
+        last_crawled_at:
+          type: string
+          format: date-time
+        next_crawl_at:
+          type: string
+          format: date-time
+        is_overdue:
+          type: boolean
+        crawl_priority:
+          type: string
+          enum: [urgent, high, medium, low]
+        priority_weight:
+          type: integer
+
+    Competitor:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        website:
+          type: string
+        category:
+          $ref: '#/components/schemas/Category'
+        service_id:
+          type: string
+          format: uuid
+        fetch_frequency:
+          type: string
+          enum: [hourly, daily, weekly, monthly, custom]
+        custom_frequency_hours:
+          type: integer
+        social_media_handles:
+          type: array
+          items:
+            type: string
+        key_products_services:
+          type: array
+          items:
+            type: string
+        industry:
+          type: string
+        track_financial_info:
+          type: boolean
+        key_personnel:
+          type: array
+          items:
+            type: string
+        social_platforms:
+          type: array
+          items:
+            type: string
+        sources:
+          type: array
+          items:
+            $ref: '#/components/schemas/Source'
+        last_crawled_at:
+          type: string
+          format: date-time
+        next_crawl_at:
+          type: string
+          format: date-time
+        is_overdue:
+          type: boolean
+        crawl_priority:
+          type: string
+          enum: [urgent, high, medium, low]
+        priority_weight:
+          type: integer
+
+    CapturedInformation:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        summary:
+          type: string
+        source:
+          type: string
+        link_to_source:
+          type: string
+          format: uri
+        date_published:
+          type: string
+          format: date-time
+        date_captured:
+          type: string
+          format: date-time
+        title:
+          type: string
+        content_hash:
+          type: string
+        keyword_id:
+          type: string
+          format: uuid
+        competitor_id:
+          type: string
+          format: uuid
+        keyword_ids:
+          type: array
+          items:
+            type: string
+            format: uuid
+        competitor_ids:
+          type: array
+          items:
+            type: string
+            format: uuid
+        raw_html_path:
+          type: string
+        service_id:
+          type: string
+          format: uuid
+        sentiment:
+          type: string
+          enum: [positive, negative, neutral]
+        sentiment_score:
+          type: number
+          minimum: -1
+          maximum: 1
+        key_entities:
+          type: array
+          items:
+            type: string
+        topic_tags:
+          type: array
+          items:
+            type: string
+        geographic_focus:
+          type: array
+          items:
+            type: string
+        language:
+          type: string
+        content_type:
+          type: string
+          enum: [news_article, blog_post, social_media, press_release, forum_post, website_page, video, podcast, other]
+        original_content_s3_url:
+          type: string
+          format: uri
+        original_content_excerpt:
+          type: string
+        full_content:
+          type: string
+        crawl_metadata:
+          type: object
+        is_processed:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+
+    CrawlerStatistics:
+      type: object
+      properties:
+        keywords:
+          type: object
+          properties:
+            total:
+              type: integer
+            active:
+              type: integer
+            due_for_crawling:
+              type: integer
+        competitors:
+          type: object
+          properties:
+            total:
+              type: integer
+            active:
+              type: integer
+            due_for_crawling:
+              type: integer
+        captured_information:
+          type: object
+          properties:
+            total:
+              type: integer
+            today:
+              type: integer
+            this_week:
+              type: integer
+            unprocessed:
+              type: integer
+        last_updated_at:
+          type: string
+          format: date-time
+
+    DashboardStats:
+      type: object
+      properties:
+        keywords:
+          type: object
+          properties:
+            total:
+              type: integer
+            active:
+              type: integer
+        competitors:
+          type: object
+          properties:
+            total:
+              type: integer
+            active:
+              type: integer
+        captured_today:
+          type: integer
+        captured_week:
+          type: integer
+        captured_month:
+          type: integer
+        unread_alerts:
+          type: integer
+
+    DashboardCharts:
+      type: object
+      properties:
+        trends:
+          type: object
+          properties:
+            labels:
+              type: array
+              items:
+                type: string
+            data:
+              type: array
+              items:
+                type: integer
+        sentiment:
+          type: object
+          properties:
+            positive:
+              type: integer
+            negative:
+              type: integer
+            neutral:
+              type: integer
+        sources:
+          type: array
+          items:
+            type: object
+            properties:
+              name:
+                type: string
+              count:
+                type: integer
+        keywords:
+          type: array
+          items:
+            type: object
+            properties:
+              phrase:
+                type: string
+              count:
+                type: integer
+        competitors:
+          type: array
+          items:
+            type: object
+            properties:
+              name:
+                type: string
+              count:
+                type: integer
+        timestamp:
+          type: string
+          format: date-time
+
+    User:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        email:
+          type: string
+          format: email
+        service_id:
+          type: string
+          format: uuid
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+
+paths:
+  /health:
+    get:
+      summary: Health Check
+      description: Check if the API service is healthy
+      tags:
+        - Health
+      responses:
+        '200':
+          description: Service is healthy
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: "healthy"
+                  timestamp:
+                    type: string
+                    format: date-time
+                    example: "2025-09-02T08:30:00.000000Z"
+                  service:
+                    type: string
+                    example: "StratagemAI Crawler API"
+
+  /keywords:
+    get:
+      summary: Get Keywords
+      description: Retrieve keywords that are due for crawling with their configurations
+      tags:
+        - Keywords
+      parameters:
+        - name: limit
+          in: query
+          description: Limit the number of results
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            example: 10
+      responses:
+        '200':
+          description: List of keywords with their configurations
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Keyword'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /competitors:
+    get:
+      summary: Get Competitors
+      description: Retrieve competitors that are due for crawling with their configurations
+      tags:
+        - Competitors
+      parameters:
+        - name: limit
+          in: query
+          description: Limit the number of results
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            example: 10
+      responses:
+        '200':
+          description: List of competitors with their configurations
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Competitor'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /captured-information:
+    get:
+      summary: Get Captured Information
+      description: Retrieve captured information records with optional filtering
+      tags:
+        - Captured Information
+      parameters:
+        - name: keyword_id
+          in: query
+          description: Filter by keyword ID
+          required: false
+          schema:
+            type: string
+            format: uuid
+        - name: competitor_id
+          in: query
+          description: Filter by competitor ID
+          required: false
+          schema:
+            type: string
+            format: uuid
+        - name: service_id
+          in: query
+          description: Filter by service ID
+          required: false
+          schema:
+            type: string
+            format: uuid
+        - name: limit
+          in: query
+          description: Limit the number of results
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            example: 50
+      responses:
+        '200':
+          description: List of captured information records
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/CapturedInformation'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /crawler/captured-information/single:
+    post:
+      summary: Store Single Captured Information
+      description: Store a single captured information record
+      tags:
+        - Captured Information
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CapturedInformation'
+      responses:
+        '201':
+          description: Captured information stored successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "Captured information stored successfully"
+                  data:
+                    $ref: '#/components/schemas/CapturedInformation'
+        '400':
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /crawler/captured-information/bulk:
+    post:
+      summary: Store Bulk Captured Information
+      description: Store multiple captured information records in a single request
+      tags:
+        - Captured Information
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                records:
+                  type: array
+                  items:
+                    $ref: '#/components/schemas/CapturedInformation'
+                  minItems: 1
+                  maxItems: 1000
+      responses:
+        '201':
+          description: Bulk captured information stored successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "Bulk captured information stored successfully"
+                  stored_count:
+                    type: integer
+                  failed_count:
+                    type: integer
+                  errors:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        index:
+                          type: integer
+                        error:
+                          type: string
+        '400':
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /crawler/statistics:
+    get:
+      summary: Get Crawler Statistics
+      description: Get aggregated crawling statistics
+      tags:
+        - Statistics
+      responses:
+        '200':
+          description: Crawler statistics
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    $ref: '#/components/schemas/CrawlerStatistics'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /dashboard/stats:
+    get:
+      summary: Get Dashboard Statistics
+      description: Get dashboard statistics for the authenticated user's service
+      tags:
+        - Dashboard
+      responses:
+        '200':
+          description: Dashboard statistics
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DashboardStats'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /dashboard/charts:
+    get:
+      summary: Get Dashboard Charts Data
+      description: Get chart data for dashboard analytics
+      tags:
+        - Dashboard
+      responses:
+        '200':
+          description: Dashboard charts data
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DashboardCharts'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /user:
+    get:
+      summary: Get Current User
+      description: Get information about the authenticated user
+      tags:
+        - User
+      responses:
+        '200':
+          description: Current user information
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+tags:
+  - name: Health
+    description: Health monitoring endpoints
+  - name: Keywords
+    description: Keyword management endpoints
+  - name: Competitors
+    description: Competitor management endpoints
+  - name: Captured Information
+    description: Captured information storage and retrieval endpoints
+  - name: Statistics
+    description: Statistics and monitoring endpoints
+  - name: Dashboard
+    description: Dashboard analytics endpoints
+  - name: User
+    description: User management endpoints

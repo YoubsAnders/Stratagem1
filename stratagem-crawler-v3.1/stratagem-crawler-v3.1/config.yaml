@@ -1,0 +1,301 @@
+# StratagemAI Crawler v3.1 MVP Configuration
+
+# Laravel API Configuration
+laravel_api:
+  base_url: "http://127.0.0.1:8000/api/v1"
+  bearer_token: "1|j21quKXioFVMnDpIZhVkx5ABVFnXzj6Dthjp8YVR94f8292a"
+  timeout: 30
+  max_retries: 3
+  retry_delay: 5
+
+# RSS Reprocessing Configuration
+rss_reprocessing:
+  enabled: true
+  interval_minutes: 30
+  batch_size: 100
+  priority: "medium"
+  status_filters: ["pending", "failed", "processing"]
+
+# Redis Configuration for Memory Optimization
+redis:
+  host: "localhost"
+  port: 6379
+  db: 0
+  password: null
+  timeout: 5
+  max_connections: 10
+  enabled: false
+
+# Crawler Settings
+crawler:
+  max_concurrent_requests: 5
+  request_timeout: 30
+  max_retries_per_request: 3
+  delay_between_requests: 2
+
+# Dynamic Crawler Selection Configuration
+min_samples_for_decision: 2  # Minimum samples before making performance-based decisions (reduced for faster learning)
+confidence_threshold: 0.6    # Confidence threshold for crawler selection (lowered for faster switching)
+adaptation_rate: 0.2         # Rate of adaptation to new performance data (increased for faster learning)
+performance_window_hours: 24 # Time window for performance analysis
+performance_data_file: "data/crawler_performance.json"  # File to persist performance data
+selector_data_file: "data/selector_performance.json"    # File to persist selector discovery data
+
+# Anti-ban Configuration
+anti_ban:
+  enabled: true
+  rate_limit_per_domain: 50  # Increased for better performance
+  global_rate_limit: 300     # Increased for better performance
+  max_retries: 3
+  max_proxy_failures: 5
+  
+  # Proxy configuration (optional - add your proxies here)
+  proxies:
+    # - "http://proxy1:port"
+    # - "http://proxy2:port"
+    # - "socks5://proxy3:port"
+  
+  # Enhanced user agents (comprehensive list)
+  user_agents:
+    - "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+    - "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+    - "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+    - "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:109.0) Gecko/20100101 Firefox/119.0"
+    - "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:109.0) Gecko/20100101 Firefox/119.0"
+    - "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.1 Safari/605.1.15"
+    - "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 Edg/120.0.0.0"
+    - "Mozilla/5.0 (Linux; Android 10; SM-G981B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36"
+    - "Mozilla/5.0 (iPhone; CPU iPhone OS 17_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.1 Mobile/15E148 Safari/604.1"
+  
+  # Enhanced browser simulation
+  vary_sec_ch_ua: true
+  rotate_accept_language: true
+  randomize_viewport: true
+  add_referrer: true
+  add_sec_fetch_headers: true
+  session_persistence: true
+  
+  # Optimized delays for performance
+  random_delays:
+    min: 0.2
+    max: 0.8
+  
+  # Additional stealth settings
+  rotate_headers: true
+  simulate_mouse_movement: false  # Disabled for performance
+  handle_javascript: false        # Disabled for performance
+  
+  # Browser fingerprint randomization
+  fingerprint_randomization: true
+  rotate_fingerprints: true
+  fingerprint_consistency: true    # Keep same fingerprint per session
+  
+  # Cooldown Configuration
+  cooldown:
+    enabled: true
+    failure_thresholds:
+      google_news_rss: 15      # 15 consecutive failures before cooldown
+      newsapi: 10             # 10 consecutive failures before cooldown
+      stealth_scrapy: 20      # 20 consecutive failures before cooldown
+      stealth_web: 20         # 20 consecutive failures before cooldown
+      stealth_playwright: 15  # 15 consecutive failures before cooldown
+      url_resolution: 25      # 25 consecutive failures before cooldown
+    cooldown_durations:
+      google_news_rss: 300     # 5 minutes cooldown
+      newsapi: 600            # 10 minutes cooldown
+      stealth_scrapy: 180     # 3 minutes cooldown
+      stealth_web: 180        # 3 minutes cooldown
+      stealth_playwright: 300  # 5 minutes cooldown
+      url_resolution: 120     # 2 minutes cooldown
+
+# Logging Configuration
+logging:
+  level: "DEBUG"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/crawler.log"
+
+# NLP Configuration (Rule-based for MVP)
+nlp:
+  language_detection: true
+  entity_extraction: true
+  sentiment_analysis: true
+  topic_tagging: true
+  content_summarization: false  # Disabled for MVP
+  geographic_focus: true
+  source_location: true
+
+# Content Extraction
+content_extraction:
+  use_trafilatura: true
+  fallback_to_beautifulsoup: true
+  extract_metadata: true
+  clean_html: true
+
+# Content Freshness Filter
+content_freshness:
+  enabled: true
+  max_age_months: 6  # Only crawl content published within the last 6 months
+  fallback_to_current_date: true  # If no published date found, use current date (include the content)
+  strict_mode: false  # If true, exclude content without published dates; if false, include them
+
+# Google News RSS Configuration
+google_news_rss:
+  enabled: true
+  use_date_optimization: true  # Enable/disable date range optimization (after: and before: parameters)
+  max_entries: 20  # Maximum number of RSS entries to process per query
+  timeout: 15  # Request timeout in seconds
+  max_resolve_urls: 30  # Maximum number of URLs to resolve (for performance)
+  
+  # Progressive Batch Management Configuration
+  batch_management:
+    # Batch size configurations based on total entries
+    batch_sizes:
+      small:    # 1-10 entries
+        max_batch_size: 10
+        max_concurrent: 3
+        batch_delay: 1.0
+        batch_timeout: 30.0
+      medium:   # 11-25 entries
+        max_batch_size: 8
+        max_concurrent: 2
+        batch_delay: 2.0
+        batch_timeout: 45.0
+      large:    # 26-50 entries
+        max_batch_size: 6
+        max_concurrent: 2
+        batch_delay: 3.0
+        batch_timeout: 60.0
+      xlarge:   # 50+ entries
+        max_batch_size: 4
+        max_concurrent: 1
+        batch_delay: 5.0
+        batch_timeout: 90.0
+    
+    # Fallback settings
+    sample_size: 2           # Test first 2 entries for timeout patterns
+    timeout_threshold: 0.5   # If 50% of sample timeouts, skip remaining
+    
+    # Retry settings
+    max_retries: 2           # Maximum retries per URL
+    retry_delay: 1.0         # Delay between retries
+    
+    # Rate limiting
+    requests_per_minute: 20  # Maximum requests per minute
+    burst_limit: 5           # Maximum burst requests
+  freshness_config:
+    enabled: true
+    max_age_months: 6  # Inherit from content_freshness or override
+    fallback_to_current_date: true
+    strict_mode: false
+
+# =============================================================================
+# API CREDENTIALS
+# =============================================================================
+# Social Media API Credentials (for competitor social media crawling)
+social_media_apis:
+  twitter_bearer_token: "AAAAAAAAAAAAAAAAAAAAAC5a4AEAAAAABVQM1H83iJoV%2FWLvDMjOh0GoWIM%3DDqHopWrVooqiQCA3WEkFQ1f60g9QmYMTld4Q2bxx1s44M7Qfu8"
+  linkedin_access_token: "your_linkedin_access_token_here"
+  facebook_access_token: "EAAL0uoyNEQYBPsWDMaHfM8I2dukMmnjZCcZCS5H6dutAZCBc6JoPLxqkOkTrRwEzt44XuQJLHYTiQOBMa4prUuYRCF5HgKS12iti2fY0NqCz7vWUQiCiQ8i7PCcufqu7kX4kRZCk3BcuZCBNX8j4w20BuCsA20ZCBLnkHdtLmCOZAvn6KHe2zKXPdoh5YWCIZBqjpbIvEF5ZBtCIfh4W0OHczsu6vF00b0DtksISi4lBz3eArSC4yiy06vOuwIzdZCklyhoQOOZAZAQ3qwCo"
+  instagram_access_token: "your_instagram_access_token_here"
+  reddit_client_id: "your_reddit_client_id_here"
+  reddit_client_secret: "your_reddit_client_secret_here"
+  reddit_user_agent: "StratagemAI-Crawler/1.0"
+
+# =============================================================================
+# NEWS SOURCES CONFIGURATION
+# =============================================================================
+# Multiple news sources with automatic fallback
+
+news_sources:
+  # Yahoo RSS disabled due to poor relevance filtering
+  # yahoo_rss:
+  #   enabled: false
+  #   priority: 1
+  #   timeout: 30
+  #   max_articles_per_query: 50
+  #   # No API key required
+  
+  google_news:
+    enabled: true
+    priority: 1
+    timeout: 30
+    max_articles_per_query: 50
+    # No API key required
+  
+  # Paid sources (lower priority, fallback only)
+  newsapi:
+    enabled: true
+    api_key: "725901e5502c470e80c81894f6c48eb7"
+    priority: 2
+    rate_limit: 1000  # requests per day (free tier)
+    timeout: 30
+    max_articles_per_query: 100
+    lookback_days: 7
+  
+  # Bing News API retired as of August 11, 2025
+  # bing_news:
+  #   enabled: false
+  #   api_key: ""
+  #   priority: 4
+  #   rate_limit: 1000  # requests per month (free tier)
+  #   timeout: 30
+  #   max_articles_per_query: 50
+  
+  # Fallback Configuration
+  fallback:
+    max_sources_per_query: 3
+    delay_between_sources: 1.0  # seconds
+    enable_duplicate_removal: true
+    sort_by_relevance: true
+  
+  # Rate Limiting
+  rate_limiting:
+    global_delay_min: 1.0
+    global_delay_max: 3.0
+    retry_attempts: 3
+    backoff_multiplier: 2.0
+
+# Legacy News API (for backward compatibility)
+news_api:
+  api_key: "your_news_api_key_here"
+  max_articles_per_query: 100
+  lookback_days: 7
+
+# System-Wide Cooldown Configuration
+system_cooldown:
+  enabled: true
+  
+  # System failure thresholds
+  system_failure_threshold: 50        # Total system failures before cooldown
+  consecutive_cycle_failures: 3        # Consecutive failed cycles before cooldown
+  
+  # Cooldown durations (in seconds)
+  short_cooldown: 1800                # 30 minutes for minor issues
+  medium_cooldown: 7200               # 2 hours for moderate issues
+  long_cooldown: 21600                # 6 hours for major issues
+  
+  # Cooldown escalation
+  escalation_enabled: true
+  escalation_multiplier: 0.1          # Multiply cooldown duration for repeated triggers
+  
+  # Critical service escalation
+  critical_services:
+    - google_news_rss                  # Critical - primary news source
+    - newsapi                          # Critical - fallback news source
+  critical_service_cooldown_duration: 3600  # 1 hour for critical service failures
+  
+  # Service pause/resume
+  pause_service_on_cooldown: true
+  auto_resume_enabled: true
+  max_cooldown_duration: 86400        # 24 hours maximum cooldown
+  
+  # Persistence
+  persist_cooldown_state: true
+  cooldown_state_file: "data/system_cooldown_state.json"# Test Sources for MVP
+test_sources:
+  - name: 'Test News Site'
+    url: 'http://httpbin.org/html'
+    type: 'web'
+    priority: 'medium'
+
+

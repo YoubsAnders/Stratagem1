@@ -1,0 +1,20 @@
+[Unit]
+Description=StratagemAI Crawler API Service
+After=network.target
+Wants=network.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/Users/mbutuhescarter/Code/projects/StratagemAI/stratagem-crawler-v3.1
+ExecStart=/usr/bin/python3 api/unified_crawler_api.py
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+Environment=PYTHONPATH=/Users/mbutuhescarter/Code/projects/StratagemAI/stratagem-crawler-v3.1
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target

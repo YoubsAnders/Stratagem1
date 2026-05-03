@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.stratagemai.crawler-api</string>
+    
+    <key>ProgramArguments</key>
+    <array>
+        <string>/Library/Frameworks/Python.framework/Versions/3.13/bin/python3</string>
+        <string>/Users/mbutuhescarter/Code/projects/StratagemAI/stratagem-crawler-v3.1/api/unified_crawler_api.py</string>
+    </array>
+    
+    <key>WorkingDirectory</key>
+    <string>/Users/mbutuhescarter/Code/projects/StratagemAI/stratagem-crawler-v3.1</string>
+    
+    <key>RunAtLoad</key>
+    <false/>
+    
+    <key>KeepAlive</key>
+    <false/>
+    
+    <key>OnDemand</key>
+    <true/>
+    
+    <key>SuccessfulExit</key>
+    <false/>
+    
+    <key>StandardOutPath</key>
+    <string>/tmp/stratagem-crawler-api.log</string>
+    
+    <key>StandardErrorPath</key>
+    <string>/tmp/stratagem-crawler-api-error.log</string>
+    
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>PYTHONPATH</key>
+        <string>/Users/mbutuhescarter/Code/projects/StratagemAI/stratagem-crawler-v3.1</string>
+        <key>PYTHONUNBUFFERED</key>
+        <string>1</string>
+    </dict>
+</dict>
+</plist>

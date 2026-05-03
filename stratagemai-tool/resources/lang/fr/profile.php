@@ -1,0 +1,55 @@
+<?php
+
+return [
+    'settings' => 'Paramètres du Profil',
+    'description' => 'Gérez vos informations de compte et préférences',
+    'account_status' => 'Statut du Compte',
+    'active' => 'Actif',
+    'inactive' => 'Inactif',
+    'personal_information' => 'Informations Personnelles',
+    'account_settings' => 'Paramètres du Compte',
+    'security' => 'Sécurité',
+    'preferences' => 'Préférences',
+    'name' => 'Nom',
+    'email' => 'Email',
+    'password' => 'Mot de passe',
+    'current_password' => 'Mot de passe actuel',
+    'new_password' => 'Nouveau mot de passe',
+    'confirm_password' => 'Confirmer le mot de passe',
+    'change_password' => 'Changer le mot de passe',
+    'save_changes' => 'Sauvegarder les modifications',
+    'cancel' => 'Annuler',
+    'two_factor_authentication' => 'Authentification à deux facteurs',
+    'enable_2fa' => 'Activer 2FA',
+    'disable_2fa' => 'Désactiver 2FA',
+    'language' => 'Langue',
+    'timezone' => 'Fuseau horaire',
+    'notifications' => 'Notifications',
+    'email_notifications' => 'Notifications par email',
+    'push_notifications' => 'Notifications push',
+    'last_login' => 'Dernière connexion',
+    'member_since' => 'Membre depuis',
+    'delete_account' => 'Supprimer le compte',
+    'delete_account_warning' => 'Cette action ne peut pas être annulée.',
+
+    // Form placeholders
+    'name_placeholder' => 'Entrer votre nom complet',
+    'email_placeholder' => 'Entrer votre adresse email',
+    'phone_placeholder' => 'Entrer votre numéro de téléphone',
+    'job_title_placeholder' => 'Entrer votre poste',
+    'current_password_placeholder' => 'Entrer le mot de passe actuel',
+    'new_password_placeholder' => 'Entrer le nouveau mot de passe',
+    'confirm_password_placeholder' => 'Confirmer le nouveau mot de passe',
+    'token_name_placeholder' => 'ex., App Mobile, Intégration API',
+    'delete_password_placeholder' => 'Entrer votre mot de passe',
+    
+    // New profile fields
+    'phone' => 'Téléphone',
+    'job_title' => 'Poste',
+    
+    // Table headers
+    'token_name' => 'Nom',
+    'last_used' => 'Dernière utilisation',
+    'created' => 'Créé',
+    'actions' => 'Actions',
+];

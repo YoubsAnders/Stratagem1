@@ -1,0 +1,136 @@
+<?php
+
+namespace App\Livewire\Dashboard\Widgets;
+
+use Livewire\Component;
+use Livewire\Attributes\On;
+use App\Models\CapturedInformation;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Cache;
+use Carbon\Carbon;
+use App\Models\Keyword;
+
+class KeywordsChart extends Component
+{
+    public array $topKeywords = [];
+    public ?string $startDate = null;
+    public ?string $endDate = null;
+    public int|string|null $serviceId = null;
+
+    public function mount(?string $startDate, ?string $endDate, ?int $serviceId = null): void
+    {
+        $this->startDate = $startDate;
+        $this->endDate = $endDate;
+        $this->serviceId = $serviceId;
+        $this->loadTopKeywords();
+    }
+
+    #[On('dateRangeUpdated')]
+    public function updateDateRange(array $data): void
+    {
+        $this->startDate = $data['startDate'] ?? $this->startDate;
+        $this->endDate = $data['endDate'] ?? $this->endDate;
+        $this->serviceId = $data['serviceId'] ?? $this->serviceId;
+        $this->loadTopKeywords();
+    }
+
+    /**
+     * Base query builder for CapturedInformation with filters applied
+     * Assumes indexes exist on (service_id, date_captured) and (monitorable_type, monitorable_id)
+     */
+    private function getBaseCapturedInformationQuery()
+    {
+        $query = CapturedInformation::query();
+
+        if ($this->serviceId) {
+            $query->where('service_id', $this->serviceId);
+        }
+
+        if ($this->startDate && $this->endDate) {
+            try {
+                $start = Carbon::parse($this->startDate)->startOfDay();
+                $end = Carbon::parse($this->endDate)->endOfDay();
+                // Ensure index (service_id, date_captured) is effectively used
+                $query->whereBetween('date_captured', [$start, $end]);
+            } catch (\Exception $e) {
+                \Log::error("KeywordsChart: Invalid date range provided: {$e->getMessage()}", [
+                    'startDate' => $this->startDate,
+                    'endDate' => $this->endDate,
+                    'exception' => $e,
+                ]);
+                // Fallback to ensure no results if dates are invalid
+                $query->whereRaw('1=0');
+            }
+        } else {
+            // If no dates provided, ensure no results or handle a default range
+            $query->whereRaw('1=0'); // Or set a default range like last 30 days
+        }
+
+        return $query;
+    }
+
+    /**
+     * Load top keywords with counts, cache results for 10 minutes
+     * Relies on indexes (service_id, date_captured) and (monitorable_type, monitorable_id)
+     */
+    public function loadTopKeywords(): void
+    {
+        // Robust cache key generation
+        $cacheKey = 'top_keywords_' . md5(
+            ($this->startDate ?? '') . '_' .
+                ($this->endDate ?? '') . '_' .
+                ($this->serviceId ?? 'all')
+        );
+
+        // Cache for 10 minutes
+        $data = Cache::remember($cacheKey, now()->addMinutes(10), function () {
+            // 1. Get top keyword IDs and counts within the filtered CapturedInformation
+            // Assumes indexes: (service_id, date_captured) and (monitorable_type, monitorable_id)
+            $results = $this->getBaseCapturedInformationQuery()
+                ->select(
+                    'captured_information.monitorable_id as keyword_id',
+                    DB::raw('COUNT(captured_information.id) as count') // COUNT is slightly more explicit
+                )
+                ->where('captured_information.monitorable_type', Keyword::class) // Filter for Keyword type
+                ->groupBy('captured_information.monitorable_id') // Group by keyword ID (should be indexed)
+                ->orderByDesc('count') // Order by count descending
+                ->limit(5) // Limit to top 5
+                ->get(); // Execute the first query
+
+            // 2. Fetch phrases for the top keyword IDs
+            // This is a small, efficient query on the keywords table
+            $keywordIds = $results->pluck('keyword_id')->toArray();
+            if (empty($keywordIds)) {
+                return []; // No keywords found, return empty array
+            }
+
+            $keywordPhrases = Keyword::whereIn('id', $keywordIds)
+                ->pluck('phrase', 'id') // Pluck phrase keyed by id for easy lookup
+                ->toArray();
+
+            // 3. Map results to include keyword phrases
+            return $results->map(function ($item) use ($keywordPhrases) {
+                return [
+                    'name' => $keywordPhrases[$item->keyword_id] ?? __('admin.unknown_keyword'),
+                    'count' => (int) $item->count, // Ensure integer type
+                ];
+            })->toArray(); // Convert final collection to array for caching
+        });
+
+        // Only update property if data has changed to minimize Livewire diffs
+        if ($data !== $this->topKeywords) {
+            $this->topKeywords = $data;
+            // Dispatch event if other components need this data
+            $this->dispatch('keywordsChartDataUpdated', $this->topKeywords);
+        }
+        // If data is the same, Livewire won't send updates.
+    }
+
+    public function render()
+    {
+        // Pass data to the view
+        return view('livewire.dashboard.widgets.keywords-chart', [
+            'topKeywords' => $this->topKeywords,
+        ]);
+    }
+}

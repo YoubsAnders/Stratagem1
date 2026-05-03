@@ -1,0 +1,200 @@
+{
+  "test_summary": {
+    "total_tests": 10,
+    "successful_tests": 10,
+    "failed_tests": 0,
+    "timestamp": "2025-09-13T19:23:55.348106"
+  },
+  "test_results": [
+    {
+      "total_entries": 0,
+      "language_distribution": {
+        "en": 0,
+        "fr": 0,
+        "mixed": 0,
+        "other": 0
+      },
+      "unique_sources": 0,
+      "sources": [],
+      "languages_by_source": {},
+      "test_name": "French_Keyword_English_Params",
+      "parameters": {
+        "query": "Port Autonome de Kribi",
+        "language": "en-US",
+        "country": "US"
+      },
+      "timestamp": "2025-09-13T19:23:35.124016"
+    },
+    {
+      "total_entries": 0,
+      "language_distribution": {
+        "en": 0,
+        "fr": 0,
+        "mixed": 0,
+        "other": 0
+      },
+      "unique_sources": 0,
+      "sources": [],
+      "languages_by_source": {},
+      "test_name": "French_Keyword_French_Params",
+      "parameters": {
+        "query": "Port Autonome de Kribi",
+        "language": "fr",
+        "country": "CM"
+      },
+      "timestamp": "2025-09-13T19:23:37.477980"
+    },
+    {
+      "total_entries": 0,
+      "language_distribution": {
+        "en": 0,
+        "fr": 0,
+        "mixed": 0,
+        "other": 0
+      },
+      "unique_sources": 0,
+      "sources": [],
+      "languages_by_source": {},
+      "test_name": "French_Keyword_English_CM",
+      "parameters": {
+        "query": "Port Autonome de Kribi",
+        "language": "en",
+        "country": "CM"
+      },
+      "timestamp": "2025-09-13T19:23:38.925883"
+    },
+    {
+      "total_entries": 0,
+      "language_distribution": {
+        "en": 0,
+        "fr": 0,
+        "mixed": 0,
+        "other": 0
+      },
+      "unique_sources": 0,
+      "sources": [],
+      "languages_by_source": {},
+      "test_name": "English_Keyword_English_Params",
+      "parameters": {
+        "query": "Kribi Port",
+        "language": "en-US",
+        "country": "US"
+      },
+      "timestamp": "2025-09-13T19:23:41.359470"
+    },
+    {
+      "total_entries": 0,
+      "language_distribution": {
+        "en": 0,
+        "fr": 0,
+        "mixed": 0,
+        "other": 0
+      },
+      "unique_sources": 0,
+      "sources": [],
+      "languages_by_source": {},
+      "test_name": "English_Keyword_French_Params",
+      "parameters": {
+        "query": "Kribi Port",
+        "language": "fr",
+        "country": "CM"
+      },
+      "timestamp": "2025-09-13T19:23:43.758688"
+    },
+    {
+      "total_entries": 0,
+      "language_distribution": {
+        "en": 0,
+        "fr": 0,
+        "mixed": 0,
+        "other": 0
+      },
+      "unique_sources": 0,
+      "sources": [],
+      "languages_by_source": {},
+      "test_name": "English_Keyword_English_CM",
+      "parameters": {
+        "query": "Kribi Port",
+        "language": "en",
+        "country": "CM"
+      },
+      "timestamp": "2025-09-13T19:23:45.218634"
+    },
+    {
+      "total_entries": 0,
+      "language_distribution": {
+        "en": 0,
+        "fr": 0,
+        "mixed": 0,
+        "other": 0
+      },
+      "unique_sources": 0,
+      "sources": [],
+      "languages_by_source": {},
+      "test_name": "Mixed_Keyword_English_Params",
+      "parameters": {
+        "query": "Port Kribi Cameroun",
+        "language": "en-US",
+        "country": "US"
+      },
+      "timestamp": "2025-09-13T19:23:47.579687"
+    },
+    {
+      "total_entries": 0,
+      "language_distribution": {
+        "en": 0,
+        "fr": 0,
+        "mixed": 0,
+        "other": 0
+      },
+      "unique_sources": 0,
+      "sources": [],
+      "languages_by_source": {},
+      "test_name": "Mixed_Keyword_French_Params",
+      "parameters": {
+        "query": "Port Kribi Cameroun",
+        "language": "fr",
+        "country": "CM"
+      },
+      "timestamp": "2025-09-13T19:23:50.022902"
+    },
+    {
+      "total_entries": 0,
+      "language_distribution": {
+        "en": 0,
+        "fr": 0,
+        "mixed": 0,
+        "other": 0
+      },
+      "unique_sources": 0,
+      "sources": [],
+      "languages_by_source": {},
+      "test_name": "Mixed_Keyword_English_CM",
+      "parameters": {
+        "query": "Port Kribi Cameroun",
+        "language": "en",
+        "country": "CM"
+      },
+      "timestamp": "2025-09-13T19:23:51.467971"
+    },
+    {
+      "total_entries": 0,
+      "language_distribution": {
+        "en": 0,
+        "fr": 0,
+        "mixed": 0,
+        "other": 0
+      },
+      "unique_sources": 0,
+      "sources": [],
+      "languages_by_source": {},
+      "test_name": "Combined_Language_Params",
+      "parameters": {
+        "query": "Port Autonome de Kribi",
+        "language": "en,fr",
+        "country": "CM"
+      },
+      "timestamp": "2025-09-13T19:23:54.346965"
+    }
+  ]
+}
